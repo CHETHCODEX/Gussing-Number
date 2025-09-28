@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Statistics Center - Number Guesser Analytics Dashboard</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Comprehensive analytics and performance insights for Number Guesser players. Track your progress, analyze patterns, and improve your guessing skills with detailed statistics." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fnumbergue4813back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <header class="bg-surface shadow-subtle sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="w-10 h-10 text-primary mr-3" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="currentColor"/>
+                        <text x="20" y="28" text-anchor="middle" class="fill-white font-bold text-lg">?</text>
+                        <circle cx="12" cy="12" r="2" fill="white" opacity="0.8"/>
+                        <circle cx="28" cy="12" r="2" fill="white" opacity="0.6"/>
+                        <circle cx="20" cy="8" r="1.5" fill="white" opacity="0.4"/>
+                    </svg>
+                    <span class="text-xl font-bold text-text-primary">Number Guesser</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="game_interface.html" class="text-text-secondary hover:text-primary transition-colors">Play Game</a>
+                    <a href="leaderboards.html" class="text-text-secondary hover:text-primary transition-colors">Leaderboards</a>
+                    <a href="statistics_center.html" class="text-primary font-medium">Statistics</a>
+                    <a href="player_dashboard.html" class="btn-primary">Dashboard</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-lg hover:bg-secondary-100 transition-colors">
+                    <svg class="w-6 h-6 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="bg-gradient-to-br from-primary-50 to-accent-50 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
+                    Statistics Center
+                </h1>
+                <p class="text-xl text-text-secondary max-w-3xl mx-auto mb-8">
+                    Discover insights into your playing patterns, track improvement trends, and unlock the science behind your guessing strategies.
+                </p>
+                
+                <!-- Quick Stats Overview -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                    <div class="bg-surface rounded-xl p-4 shadow-subtle">
+                        <div class="text-2xl font-bold text-primary font-mono">847</div>
+                        <div class="text-sm text-text-secondary">Total Games</div>
+                    </div>
+                    <div class="bg-surface rounded-xl p-4 shadow-subtle">
+                        <div class="text-2xl font-bold text-success font-mono">78%</div>
+                        <div class="text-sm text-text-secondary">Win Rate</div>
+                    </div>
+                    <div class="bg-surface rounded-xl p-4 shadow-subtle">
+                        <div class="text-2xl font-bold text-accent font-mono">4.2</div>
+                        <div class="text-sm text-text-secondary">Avg Guesses</div>
+                    </div>
+                    <div class="bg-surface rounded-xl p-4 shadow-subtle">
+                        <div class="text-2xl font-bold text-secondary-600 font-mono">23s</div>
+                        <div class="text-sm text-text-secondary">Avg Time</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Filter Controls -->
+        <div class="bg-surface rounded-xl p-6 shadow-subtle mb-8">
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+                <h2 class="text-xl font-semibold text-text-primary">Analytics Dashboard</h2>
+                
+                <div class="flex flex-wrap gap-4">
+                    <!-- Time Period Filter -->
+                    <select class="input-field w-auto min-w-32">
+                        <option value="7d">Last 7 Days</option>
+                        <option value="30d" selected>Last 30 Days</option>
+                        <option value="90d">Last 90 Days</option>
+                        <option value="1y">Last Year</option>
+                        <option value="all">All Time</option>
+                    </select>
+                    
+                    <!-- Game Mode Filter -->
+                    <select class="input-field w-auto min-w-32">
+                        <option value="all" selected>All Modes</option>
+                        <option value="classic">Classic</option>
+                        <option value="timed">Timed Challenge</option>
+                        <option value="range">Range Master</option>
+                    </select>
+                    
+                    <!-- Export Button -->
+                    <button class="btn-secondary flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        Export Report
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Metrics Grid -->
+        <div class="grid lg:grid-cols-2 gap-8 mb-12">
+            <!-- Accuracy Trends Chart -->
+            <div class="card">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-semibold text-text-primary">Accuracy Trends</h3>
+                    <div class="flex items-center gap-2 text-sm text-success">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                        </svg>
+                        +12% this month
+                    </div>
+                </div>
+                
+                <!-- Chart Placeholder -->
+                <div class="h-64 bg-gradient-to-br from-primary-50 to-accent-50 rounded-lg flex items-center justify-center relative overflow-hidden">
+                    <svg class="w-full h-full" viewBox="0 0 400 200">
+                        <!-- Grid Lines -->
+                        <defs>
+                            <pattern id="grid" width="40" height="20" patternUnits="userSpaceOnUse">
+                                <path d="M 40 0 L 0 0 0 20" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#grid)" opacity="0.5"/>
+                        
+                        <!-- Trend Line -->
+                        <polyline fill="none" stroke="#2563EB" stroke-width="3" points="20,160 60,140 100,120 140,110 180,100 220,95 260,85 300,80 340,75 380,70"/>
+                        
+                        <!-- Data Points -->
+                        <circle cx="60" cy="140" r="4" fill="#2563EB"/>
+                        <circle cx="140" cy="110" r="4" fill="#2563EB"/>
+                        <circle cx="220" cy="95" r="4" fill="#2563EB"/>
+                        <circle cx="300" cy="80" r="4" fill="#2563EB"/>
+                        <circle cx="380" cy="70" r="4" fill="#2563EB"/>
+                        
+                        <!-- Labels -->
+                        <text x="60" y="190" text-anchor="middle" class="text-xs fill-secondary-500">Week 1</text>
+                        <text x="140" y="190" text-anchor="middle" class="text-xs fill-secondary-500">Week 2</text>
+                        <text x="220" y="190" text-anchor="middle" class="text-xs fill-secondary-500">Week 3</text>
+                        <text x="300" y="190" text-anchor="middle" class="text-xs fill-secondary-500">Week 4</text>
+                    </svg>
+                </div>
+                
+                <div class="mt-4 text-sm text-text-secondary">
+                    Your accuracy has improved consistently over the past month, showing strong learning progression.
+                </div>
+            </div>
+
+            <!-- Response Time Analysis -->
+            <div class="card">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-semibold text-text-primary">Response Time Analysis</h3>
+                    <div class="flex items-center gap-2 text-sm text-accent">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        -3.2s faster
+                    </div>
+                </div>
+                
+                <!-- Bar Chart -->
+                <div class="h-64 bg-gradient-to-br from-accent-50 to-success-50 rounded-lg flex items-end justify-center gap-4 p-6">
+                    <div class="flex flex-col items-center">
+                        <div class="w-8 bg-accent-500 rounded-t" style="height: 120px;"></div>
+                        <div class="text-xs text-text-secondary mt-2">1-3</div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-8 bg-primary rounded-t" style="height: 180px;"></div>
+                        <div class="text-xs text-text-secondary mt-2">4-6</div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-8 bg-success rounded-t" style="height: 140px;"></div>
+                        <div class="text-xs text-text-secondary mt-2">7-9</div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-8 bg-secondary-400 rounded-t" style="height: 80px;"></div>
+                        <div class="text-xs text-text-secondary mt-2">10+</div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 text-sm text-text-secondary">
+                    Most of your successful guesses happen within 4-6 attempts, indicating strong logical reasoning.
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Analytics Section -->
+        <div class="grid lg:grid-cols-3 gap-8 mb-12">
+            <!-- Game Completion Patterns -->
+            <div class="card">
+                <h3 class="text-lg font-semibold text-text-primary mb-4">Completion Patterns</h3>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-text-secondary">Games Completed</span>
+                        <span class="font-semibold text-success font-mono">847/892</span>
+                    </div>
+                    <div class="w-full bg-secondary-200 rounded-full h-2">
+                        <div class="bg-success h-2 rounded-full" style="width: 95%;"></div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <span class="text-text-secondary">Average Session</span>
+                        <span class="font-semibold text-primary font-mono">12 games</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <span class="text-text-secondary">Longest Streak</span>
+                        <span class="font-semibold text-accent font-mono">23 wins</span>
+                    </div>
+                </div>
+                
+                <div class="mt-6 p-4 bg-success-50 rounded-lg">
+                    <div class="flex items-center gap-2 text-success-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span class="font-medium">Excellent completion rate!</span>
+                    </div>
+                    <p class="text-sm text-success-600 mt-1">You finish 95% of games you start.</p>
+                </div>
+            </div>
+
+            <!-- Skill Development -->
+            <div class="card">
+                <h3 class="text-lg font-semibold text-text-primary mb-4">Skill Development</h3>
+                
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-text-secondary">Logical Reasoning</span>
+                            <span class="text-sm font-medium text-primary">Advanced</span>
+                        </div>
+                        <div class="w-full bg-secondary-200 rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-text-secondary">Pattern Recognition</span>
+                            <span class="text-sm font-medium text-success">Expert</span>
+                        </div>
+                        <div class="w-full bg-secondary-200 rounded-full h-2">
+                            <div class="bg-success h-2 rounded-full" style="width: 92%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-text-secondary">Speed Processing</span>
+                            <span class="text-sm font-medium text-accent">Intermediate</span>
+                        </div>
+                        <div class="w-full bg-secondary-200 rounded-full h-2">
+                            <div class="bg-accent h-2 rounded-full" style="width: 68%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 p-4 bg-primary-50 rounded-lg">
+                    <div class="text-primary font-medium mb-1">Next Milestone</div>
+                    <p class="text-sm text-text-secondary">Complete 50 more games to unlock "Speed Master" achievement.</p>
+                </div>
+            </div>
+
+            <!-- Comparative Analysis -->
+            <div class="card">
+                <h3 class="text-lg font-semibold text-text-primary mb-4">Comparative Analysis</h3>
+                
+                <div class="space-y-4">
+                    <div class="text-center p-4 bg-accent-50 rounded-lg">
+                        <div class="text-2xl font-bold text-accent font-mono">Top 15%</div>
+                        <div class="text-sm text-text-secondary">Global Ranking</div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-text-secondary">vs. Similar Level</span>
+                            <span class="text-success font-medium">+18% better</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-text-secondary">vs. Your Age Group</span>
+                            <span class="text-primary font-medium">+12% better</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-text-secondary">vs. Last Month</span>
+                            <span class="text-accent font-medium">+8% improved</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 p-4 bg-secondary-50 rounded-lg">
+                    <div class="text-secondary-700 font-medium mb-1">Insight</div>
+                    <p class="text-sm text-text-secondary">Your consistent practice is paying off with steady improvement across all metrics.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Goal Setting Section -->
+        <div class="card mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-semibold text-text-primary">Goal Setting & Progress</h3>
+                <button class="btn-secondary">Set New Goal</button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Current Goals -->
+                <div>
+                    <h4 class="font-semibold text-text-primary mb-4">Active Goals</h4>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 border border-secondary-200 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium text-text-primary">Reach 80% Win Rate</span>
+                                <span class="text-sm text-success">78% / 80%</span>
+                            </div>
+                            <div class="w-full bg-secondary-200 rounded-full h-2 mb-2">
+                                <div class="bg-success h-2 rounded-full" style="width: 97.5%;"></div>
+                            </div>
+                            <div class="text-sm text-text-secondary">2% to go • Est. 3 days</div>
+                        </div>
+                        
+                        <div class="p-4 border border-secondary-200 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium text-text-primary">Complete 1000 Games</span>
+                                <span class="text-sm text-primary">847 / 1000</span>
+                            </div>
+                            <div class="w-full bg-secondary-200 rounded-full h-2 mb-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 84.7%;"></div>
+                            </div>
+                            <div class="text-sm text-text-secondary">153 to go • Est. 2 weeks</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Achievement Predictions -->
+                <div>
+                    <h4 class="font-semibold text-text-primary mb-4">Predicted Achievements</h4>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-accent-50 rounded-lg">
+                            <div class="w-12 h-12 bg-accent-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-medium text-text-primary">Speed Master</div>
+                                <div class="text-sm text-text-secondary">Likely in 5-7 days</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 p-4 bg-primary-50 rounded-lg">
+                            <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-medium text-text-primary">Consistency Champion</div>
+                                <div class="text-sm text-text-secondary">Likely in 10-12 days</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Insights -->
+        <div class="card">
+            <h3 class="text-xl font-semibold text-text-primary mb-6">Learning Insights & Tips</h3>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Strategy Analysis -->
+                <div>
+                    <h4 class="font-semibold text-text-primary mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                        Your Strategy Profile
+                    </h4>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 bg-success-50 rounded-lg">
+                            <div class="font-medium text-success-700 mb-1">Strength: Binary Search</div>
+                            <p class="text-sm text-success-600">You excel at dividing the range efficiently, leading to faster solutions.</p>
+                        </div>
+                        
+                        <div class="p-4 bg-accent-50 rounded-lg">
+                            <div class="font-medium text-accent-700 mb-1">Opportunity: Pattern Recognition</div>
+                            <p class="text-sm text-accent-600">Consider tracking number frequency to identify potential patterns.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cognitive Benefits -->
+                <div>
+                    <h4 class="font-semibold text-text-primary mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                        Cognitive Development
+                    </h4>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-primary rounded-full"></div>
+                            <span class="text-sm text-text-secondary">Improved logical reasoning by 15%</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-success rounded-full"></div>
+                            <span class="text-sm text-text-secondary">Enhanced problem-solving speed</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-accent rounded-full"></div>
+                            <span class="text-sm text-text-secondary">Strengthened mathematical intuition</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-secondary-500 rounded-full"></div>
+                            <span class="text-sm text-text-secondary">Better decision-making under pressure</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-700 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Logo & Description -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="w-8 h-8 text-accent mr-2" viewBox="0 0 40 40" fill="none">
+                            <rect width="40" height="40" rx="8" fill="currentColor"/>
+                            <text x="20" y="28" text-anchor="middle" class="fill-white font-bold text-lg">?</text>
+                        </svg>
+                        <span class="text-xl font-bold">Number Guesser</span>
+                    </div>
+                    <p class="text-secondary-300 mb-4 max-w-md">
+                        Challenge your mind, celebrate your progress. Logic meets fun in every game.
+                    </p>
+                    <div class="text-sm text-secondary-400">
+                        © 2025 Number Guesser. All Rights Reserved.
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-secondary-300">
+                        <li><a href="game_interface.html" class="hover:text-white transition-colors">Play Game</a></li>
+                        <li><a href="leaderboards.html" class="hover:text-white transition-colors">Leaderboards</a></li>
+                        <li><a href="statistics_center.html" class="hover:text-white transition-colors">Statistics</a></li>
+                        <li><a href="player_dashboard.html" class="hover:text-white transition-colors">Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-secondary-300">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const timePeriodFilter = document.querySelector('select[value="30d"]');
+            const gameModeFilter = document.querySelector('select[value="all"]');
+            
+            // Simulate data updates when filters change
+            function updateCharts() {
+                console.log('Updating charts with new filter values...');
+                // In a real application, this would fetch new data and update visualizations
+            }
+            
+            timePeriodFilter.addEventListener('change', updateCharts);
+            gameModeFilter.addEventListener('change', updateCharts);
+            
+            // Export functionality
+            document.querySelector('button:has(svg)').addEventListener('click', function() {
+                // Simulate report generation
+                const reportData = {
+                    period: timePeriodFilter.value,
+                    mode: gameModeFilter.value,
+                    timestamp: new Date().toISOString()
+                };
+                
+                console.log('Generating report:', reportData);
+                
+                // Show success message
+                const button = this;
+                const originalText = button.innerHTML;
+                button.innerHTML = `
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    Report Generated
+                `;
+                button.classList.add('bg-success', 'text-white');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('bg-success', 'text-white');
+                }, 2000);
+            });
+            
+            // Goal setting functionality
+            document.querySelector('button:contains("Set New Goal")').addEventListener('click', function() {
+                // In a real application, this would open a modal or navigate to goal setting page
+                alert('Goal setting feature would open here. You could set targets for win rate, games played, or skill improvements.');
+            });
+            
+            // Mobile menu toggle
+            document.querySelector('.md\\:hidden button').addEventListener('click', function() {
+                console.log('Mobile menu clicked');
+            });
+            
+            // Animate progress bars on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const progressBars = entry.target.querySelectorAll('[style*="width"]');
+                        progressBars.forEach(bar => {
+                            const width = bar.style.width;
+                            bar.style.width = '0%';
+                            setTimeout(() => {
+                                bar.style.width = width;
+                                bar.style.transition = 'width 1s ease-out';
+                            }, 100);
+                        });
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all cards with progress bars
+            document.querySelectorAll('.card').forEach(card => {
+                if (card.querySelector('[style*="width"]')) {
+                    observer.observe(card);
+                }
+            });
+        });
+        
+        // Helper function to check if button contains text (for older browsers)
+        if (!Element.prototype.matches) {
+            Element.prototype.matches = Element.prototype.msMatchesSelector;
+        }
+        
+        // Custom selector for contains text
+        document.querySelector('button').onclick = function() {
+            if (this.textContent.includes('Set New Goal')) {
+                alert('Goal setting feature would open here. You could set targets for win rate, games played, or skill improvements.');
+            }
+        };
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

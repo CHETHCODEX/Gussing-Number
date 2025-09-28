@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Interface - Number Guesser</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Play Number Guesser - Challenge your mind with multiple game modes and real-time feedback." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fnumbergue4813back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <header class="bg-surface shadow-subtle sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="w-10 h-10 text-primary mr-3" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="currentColor"/>
+                        <text x="20" y="28" text-anchor="middle" class="fill-white font-bold text-lg">?</text>
+                        <circle cx="12" cy="12" r="2" fill="white" opacity="0.8"/>
+                        <circle cx="28" cy="12" r="2" fill="white" opacity="0.6"/>
+                        <circle cx="20" cy="8" r="1.5" fill="white" opacity="0.4"/>
+                    </svg>
+                    <span class="text-xl font-bold text-text-primary">Number Guesser</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="game_interface.html" class="text-primary font-medium">Play Game</a>
+                    <a href="leaderboards.html" class="text-text-secondary hover:text-primary transition-colors">Leaderboards</a>
+                    <a href="statistics_center.html" class="text-text-secondary hover:text-primary transition-colors">Statistics</a>
+                    <a href="player_dashboard.html" class="btn-primary">Dashboard</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-lg hover:bg-secondary-100 transition-colors" id="mobileMenuBtn">
+                    <svg class="w-6 h-6 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="md:hidden hidden" id="mobileMenu">
+                <div class="px-2 pt-2 pb-3 space-y-1 bg-surface border-t border-secondary-200">
+                    <a href="homepage.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="game_interface.html" class="block px-3 py-2 text-primary font-medium">Play Game</a>
+                    <a href="leaderboards.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-colors">Leaderboards</a>
+                    <a href="statistics_center.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-colors">Statistics</a>
+                    <a href="player_dashboard.html" class="block px-3 py-2 text-text-secondary hover:text-primary transition-colors">Dashboard</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Game Mode Selection -->
+    <section class="py-8 bg-surface" id="gameModeSection">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">Choose Your Challenge</h1>
+                <p class="text-lg text-text-secondary">Select a game mode to begin your number guessing adventure</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Classic Mode -->
+                <div class="card hover:shadow-strong transition-all duration-300 cursor-pointer game-mode-card" data-mode="classic">
+                    <div class="w-16 h-16 bg-primary-100 rounded-xl flex items-center justify-center mb-6 mx-auto">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-text-primary mb-3 text-center">Classic Mode</h3>
+                    <p class="text-text-secondary mb-4 text-center">Guess numbers between 1-100. Perfect for beginners and casual play.</p>
+                    <div class="text-center">
+                        <span class="text-sm text-accent font-medium bg-accent-50 px-3 py-1 rounded-full">Most Popular</span>
+                    </div>
+                </div>
+
+                <!-- Timed Challenge -->
+                <div class="card hover:shadow-strong transition-all duration-300 cursor-pointer game-mode-card" data-mode="timed">
+                    <div class="w-16 h-16 bg-accent-100 rounded-xl flex items-center justify-center mb-6 mx-auto">
+                        <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-text-primary mb-3 text-center">Timed Challenge</h3>
+                    <p class="text-text-secondary mb-4 text-center">Race against time! Guess as many numbers as possible in 60 seconds.</p>
+                    <div class="text-center">
+                        <span class="text-sm text-error font-medium bg-error-50 px-3 py-1 rounded-full">High Intensity</span>
+                    </div>
+                </div>
+
+                <!-- Range Master -->
+                <div class="card hover:shadow-strong transition-all duration-300 cursor-pointer game-mode-card" data-mode="range">
+                    <div class="w-16 h-16 bg-success-100 rounded-xl flex items-center justify-center mb-6 mx-auto">
+                        <svg class="w-8 h-8 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-text-primary mb-3 text-center">Range Master</h3>
+                    <p class="text-text-secondary mb-4 text-center">Choose your difficulty! Custom ranges from 1-10 to 1-10,000.</p>
+                    <div class="text-center">
+                        <span class="text-sm text-success font-medium bg-success-50 px-3 py-1 rounded-full">Customizable</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Range Selection (Hidden by default) -->
+    <section class="py-8 bg-background hidden" id="rangeSelectionSection">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="card">
+                <h2 class="text-2xl font-bold text-text-primary mb-6 text-center">Select Your Range</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <button class="range-option p-4 border-2 border-secondary-200 rounded-lg hover:border-primary transition-colors" data-range="10">
+                        <div class="text-lg font-semibold text-text-primary">1 - 10</div>
+                        <div class="text-sm text-text-secondary">Beginner</div>
+                    </button>
+                    <button class="range-option p-4 border-2 border-secondary-200 rounded-lg hover:border-primary transition-colors" data-range="50">
+                        <div class="text-lg font-semibold text-text-primary">1 - 50</div>
+                        <div class="text-sm text-text-secondary">Easy</div>
+                    </button>
+                    <button class="range-option p-4 border-2 border-secondary-200 rounded-lg hover:border-primary transition-colors" data-range="100">
+                        <div class="text-lg font-semibold text-text-primary">1 - 100</div>
+                        <div class="text-sm text-text-secondary">Normal</div>
+                    </button>
+                    <button class="range-option p-4 border-2 border-secondary-200 rounded-lg hover:border-primary transition-colors" data-range="1000">
+                        <div class="text-lg font-semibold text-text-primary">1 - 1000</div>
+                        <div class="text-sm text-text-secondary">Hard</div>
+                    </button>
+                </div>
+                <div class="flex justify-center space-x-4">
+                    <button class="btn-secondary" onclick="showGameModeSelection()">Back</button>
+                    <button class="btn-primary" id="startRangeGame">Start Game</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Interface -->
+    <section class="py-8 bg-background hidden" id="gameSection">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Game Header -->
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="mb-4 md:mb-0">
+                    <h2 class="text-2xl font-bold text-text-primary" id="gameTitle">Classic Mode</h2>
+                    <p class="text-text-secondary" id="gameDescription">Guess the number between 1 and 100</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-center" id="timerDisplay" style="display: none;">
+                        <div class="text-2xl font-mono font-bold text-accent" id="timeRemaining">60</div>
+                        <div class="text-sm text-text-secondary">seconds</div>
+                    </div>
+                    <button class="btn-secondary" onclick="showGameModeSelection()">New Game</button>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Game Play Area -->
+                <div class="lg:col-span-2">
+                    <div class="card">
+                        <!-- Range Indicator -->
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm text-text-secondary">Range:</span>
+                                <span class="text-sm font-mono text-text-primary" id="rangeDisplay">1 - 100</span>
+                            </div>
+                            <div class="w-full bg-secondary-200 rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full transition-all duration-300" id="rangeProgress" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Guess Input -->
+                        <div class="text-center mb-6">
+                            <label for="guessInput" class="block text-lg font-semibold text-text-primary mb-4">Enter your guess:</label>
+                            <div class="max-w-xs mx-auto">
+                                <input type="number" id="guessInput" class="input-field text-center text-3xl font-mono" placeholder="?" min="1" max="100" />
+                            </div>
+                            <button class="btn-primary mt-4 text-lg px-8 py-3" id="submitGuess">
+                                Make Guess
+                            </button>
+                        </div>
+
+                        <!-- Feedback Area -->
+                        <div class="text-center mb-6" id="feedbackArea">
+                            <div class="text-lg text-text-secondary">Make your first guess to begin!</div>
+                        </div>
+
+                        <!-- Guess History -->
+                        <div class="border-t border-secondary-200 pt-6" id="guessHistory">
+                            <h3 class="text-lg font-semibold text-text-primary mb-4">Your Guesses</h3>
+                            <div class="space-y-2" id="guessList">
+                                <div class="text-text-secondary text-center py-4">No guesses yet</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Stats Sidebar -->
+                <div class="lg:col-span-1">
+                    <div class="space-y-6">
+                        <!-- Current Game Stats -->
+                        <div class="card">
+                            <h3 class="text-lg font-semibold text-text-primary mb-4">Current Game</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Guesses:</span>
+                                    <span class="font-mono font-semibold text-text-primary" id="guessCount">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-text-secondary">Best Guess:</span>
+                                    <span class="font-mono font-semibold text-text-primary" id="bestGuess">-</span>
+                                </div>
+                                <div class="flex justify-between" id="streakDisplay">
+                                    <span class="text-text-secondary">Streak:</span>
+                                    <span class="font-mono font-semibold text-accent" id="currentStreak">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Tips -->
+                        <div class="card">
+                            <h3 class="text-lg font-semibold text-text-primary mb-4">💡 Quick Tips</h3>
+                            <div class="space-y-2 text-sm text-text-secondary" id="tipsContainer">
+                                <div class="tip-item">• Start with 50 for optimal strategy</div>
+                                <div class="tip-item">• Use binary search method</div>
+                                <div class="tip-item">• Pay attention to the feedback</div>
+                            </div>
+                        </div>
+
+                        <!-- Achievement Progress -->
+                        <div class="card">
+                            <h3 class="text-lg font-semibold text-text-primary mb-4">🏆 Achievements</h3>
+                            <div class="space-y-3">
+                                <div class="achievement-item">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="text-sm text-text-secondary">First Success</span>
+                                        <span class="text-xs text-accent" id="firstSuccessStatus">0/1</span>
+                                    </div>
+                                    <div class="w-full bg-secondary-200 rounded-full h-2">
+                                        <div class="bg-accent h-2 rounded-full transition-all duration-300" id="firstSuccessProgress" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="achievement-item">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="text-sm text-text-secondary">Speed Runner</span>
+                                        <span class="text-xs text-accent" id="speedRunnerStatus">0/1</span>
+                                    </div>
+                                    <div class="w-full bg-secondary-200 rounded-full h-2">
+                                        <div class="bg-accent h-2 rounded-full transition-all duration-300" id="speedRunnerProgress" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Complete Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50" id="gameCompleteModal">
+        <div class="bg-surface rounded-2xl p-8 max-w-md mx-4 text-center">
+            <div class="w-20 h-20 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-success" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-text-primary mb-4">🎉 Congratulations!</h3>
+            <div id="gameCompleteMessage" class="text-text-secondary mb-6">
+                You guessed the number in X tries!
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button class="btn-primary" onclick="playAgain()">Play Again</button>
+                <button class="btn-secondary" onclick="showGameModeSelection()">Change Mode</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-700 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Logo & Description -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="w-8 h-8 text-accent mr-2" viewBox="0 0 40 40" fill="none">
+                            <rect width="40" height="40" rx="8" fill="currentColor"/>
+                            <text x="20" y="28" text-anchor="middle" class="fill-white font-bold text-lg">?</text>
+                        </svg>
+                        <span class="text-xl font-bold">Number Guesser</span>
+                    </div>
+                    <p class="text-secondary-300 mb-4 max-w-md">
+                        Challenge your mind, celebrate your progress. Logic meets fun in every game.
+                    </p>
+                    <div class="text-sm text-secondary-400">
+                        © 2025 Number Guesser. All Rights Reserved.
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-secondary-300">
+                        <li><a href="homepage.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="game_interface.html" class="hover:text-white transition-colors">Play Game</a></li>
+                        <li><a href="leaderboards.html" class="hover:text-white transition-colors">Leaderboards</a></li>
+                        <li><a href="player_dashboard.html" class="hover:text-white transition-colors">Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-secondary-300">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Game State
+        let gameState = {
+            mode: 'classic',
+            target: 0,
+            min: 1,
+            max: 100,
+            guesses: [],
+            guessCount: 0,
+            gameActive: false,
+            startTime: null,
+            timeLimit: 60,
+            timeRemaining: 60,
+            timer: null,
+            streak: parseInt(localStorage.getItem('gameStreak') || '0'),
+            gamesWon: parseInt(localStorage.getItem('gamesWon') || '0')
+        };
+
+        // DOM Elements
+        const gameModeSection = document.getElementById('gameModeSection');
+        const rangeSelectionSection = document.getElementById('rangeSelectionSection');
+        const gameSection = document.getElementById('gameSection');
+        const guessInput = document.getElementById('guessInput');
+        const submitGuessBtn = document.getElementById('submitGuess');
+        const feedbackArea = document.getElementById('feedbackArea');
+        const guessList = document.getElementById('guessList');
+        const guessCountDisplay = document.getElementById('guessCount');
+        const bestGuessDisplay = document.getElementById('bestGuess');
+        const currentStreakDisplay = document.getElementById('currentStreak');
+        const gameCompleteModal = document.getElementById('gameCompleteModal');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            updateStreakDisplay();
+            updateAchievements();
+        });
+
+        function setupEventListeners() {
+            // Game mode selection
+            document.querySelectorAll('.game-mode-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const mode = this.dataset.mode;
+                    selectGameMode(mode);
+                });
+            });
+
+            // Range selection
+            document.querySelectorAll('.range-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.range-option').forEach(opt => {
+                        opt.classList.remove('border-primary', 'bg-primary-50');
+                        opt.classList.add('border-secondary-200');
+                    });
+                    this.classList.add('border-primary', 'bg-primary-50');
+                    this.classList.remove('border-secondary-200');
+                });
+            });
+
+            document.getElementById('startRangeGame').addEventListener('click', function() {
+                const selectedRange = document.querySelector('.range-option.border-primary');
+                if (selectedRange) {
+                    const maxRange = parseInt(selectedRange.dataset.range);
+                    startRangeGame(maxRange);
+                } else {
+                    alert('Please select a range first!');
+                }
+            });
+
+            // Guess submission
+            submitGuessBtn.addEventListener('click', submitGuess);
+            guessInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    submitGuess();
+                }
+            });
+
+            // Mobile menu
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Modal close
+            gameCompleteModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                    this.classList.remove('flex');
+                }
+            });
+        }
+
+        function selectGameMode(mode) {
+            gameState.mode = mode;
+            
+            if (mode === 'range') {
+                showRangeSelection();
+            } else {
+                startGame(mode);
+            }
+        }
+
+        function showRangeSelection() {
+            gameModeSection.classList.add('hidden');
+            rangeSelectionSection.classList.remove('hidden');
+            gameSection.classList.add('hidden');
+        }
+
+        function showGameModeSelection() {
+            gameModeSection.classList.remove('hidden');
+            rangeSelectionSection.classList.add('hidden');
+            gameSection.classList.add('hidden');
+            
+            // Reset game state
+            if (gameState.timer) {
+                clearInterval(gameState.timer);
+            }
+            resetGame();
+        }
+
+        function startGame(mode) {
+            gameState.mode = mode;
+            
+            // Set game parameters based on mode
+            switch (mode) {
+                case 'classic':
+                    gameState.min = 1;
+                    gameState.max = 100;
+                    document.getElementById('gameTitle').textContent = 'Classic Mode';
+                    document.getElementById('gameDescription').textContent = 'Guess the number between 1 and 100';
+                    document.getElementById('timerDisplay').style.display = 'none';
+                    break;
+                case 'timed':
+                    gameState.min = 1;
+                    gameState.max = 100;
+                    gameState.timeRemaining = 60;
+                    document.getElementById('gameTitle').textContent = 'Timed Challenge';
+                    document.getElementById('gameDescription').textContent = 'Guess as many numbers as possible in 60 seconds!';
+                    document.getElementById('timerDisplay').style.display = 'block';
+                    startTimer();
+                    break;
+            }
+            
+            initializeGame();
+            showGameInterface();
+        }
+
+        function startRangeGame(maxRange) {
+            gameState.min = 1;
+            gameState.max = maxRange;
+            document.getElementById('gameTitle').textContent = 'Range Master';
+            document.getElementById('gameDescription').textContent = `Guess the number between 1 and ${maxRange}`;
+            document.getElementById('timerDisplay').style.display = 'none';
+            
+            initializeGame();
+            showGameInterface();
+        }
+
+        function initializeGame() {
+            gameState.target = Math.floor(Math.random() * (gameState.max - gameState.min + 1)) + gameState.min;
+            gameState.guesses = [];
+            gameState.guessCount = 0;
+            gameState.gameActive = true;
+            gameState.startTime = Date.now();
+            
+            // Update UI
+            document.getElementById('rangeDisplay').textContent = `${gameState.min} - ${gameState.max}`;
+            guessInput.min = gameState.min;
+            guessInput.max = gameState.max;
+            guessInput.placeholder = '?';
+            
+            resetGameUI();
+            updateTips();
+        }
+
+        function showGameInterface() {
+            gameModeSection.classList.add('hidden');
+            rangeSelectionSection.classList.add('hidden');
+            gameSection.classList.remove('hidden');
+            
+            // Focus on input
+            setTimeout(() => {
+                guessInput.focus();
+            }, 100);
+        }
+
+        function resetGameUI() {
+            feedbackArea.innerHTML = '<div class="text-lg text-text-secondary">Make your first guess to begin!</div>';
+            guessList.innerHTML = '<div class="text-text-secondary text-center py-4">No guesses yet</div>';
+            guessCountDisplay.textContent = '0';
+            bestGuessDisplay.textContent = '-';
+            document.getElementById('rangeProgress').style.width = '0%';
+            guessInput.value = '';
+            guessInput.disabled = false;
+            submitGuessBtn.disabled = false;
+        }
+
+        function submitGuess() {
+            if (!gameState.gameActive) return;
+            
+            const guess = parseInt(guessInput.value);
+            
+            // Validation
+            if (isNaN(guess) || guess < gameState.min || guess > gameState.max) {
+                showFeedback(`Please enter a number between ${gameState.min} and ${gameState.max}!`, 'error');
+                return;
+            }
+            
+            // Process guess
+            gameState.guesses.push({
+                value: guess,
+                timestamp: Date.now(),
+                difference: Math.abs(guess - gameState.target)
+            });
+            
+            gameState.guessCount++;
+            updateGameStats();
+            
+            if (guess === gameState.target) {
+                handleCorrectGuess();
+            } else {
+                handleIncorrectGuess(guess);
+            }
+            
+            guessInput.value = '';
+            updateGuessHistory();
+            updateRangeProgress();
+        }
+
+        function handleCorreectGuess() {
+            const timeTaken = (Date.now() - gameState.startTime) / 1000;
+            gameState.gameActive = false;
+            
+            // Update streak and stats
+            gameState.streak++;
+            gameState.gamesWon++;
+            localStorage.setItem('gameStreak', gameState.streak.toString());
+            localStorage.setItem('gamesWon', gameState.gamesWon.toString());
+            
+            // Show success feedback
+            showFeedback(`🎉 Correct! You got it in ${gameState.guessCount} ${gameState.guessCount === 1 ? 'guess' : 'guesses'}!`, 'success');
+            
+            // Update achievements
+            updateAchievements();
+            
+            // Show completion modal
+            setTimeout(() => {
+                showGameCompleteModal(timeTaken);
+            }, 1500);
+            
+            // Stop timer if in timed mode
+            if (gameState.timer) {
+                clearInterval(gameState.timer);
+            }
+        }
+
+        function handleCorrectGuess() {
+            const timeTaken = (Date.now() - gameState.startTime) / 1000;
+            gameState.gameActive = false;
+            
+            // Update streak and stats
+            gameState.streak++;
+            gameState.gamesWon++;
+            localStorage.setItem('gameStreak', gameState.streak.toString());
+            localStorage.setItem('gamesWon', gameState.gamesWon.toString());
+            
+            // Show success feedback
+            showFeedback(`🎉 Correct! You got it in ${gameState.guessCount} ${gameState.guessCount === 1 ? 'guess' : 'guesses'}!`, 'success');
+            
+            // Update achievements
+            updateAchievements();
+            
+            // Show completion modal
+            setTimeout(() => {
+                showGameCompleteModal(timeTaken);
+            }, 1500);
+            
+            // Stop timer if in timed mode
+            if (gameState.timer) {
+                clearInterval(gameState.timer);
+            }
+        }
+
+        function handleIncorrectGuess(guess) {
+            let feedback, hint;
+            
+            if (guess < gameState.target) {
+                feedback = '📈 Too low!';
+                hint = 'Try a higher number';
+            } else {
+                feedback = '📉 Too high!';
+                hint = 'Try a lower number';
+            }
+            
+            const difference = Math.abs(guess - gameState.target);
+            let proximityHint = '';
+            
+            if (difference <= 5) {
+                proximityHint = ' 🔥 Very close!';
+            } else if (difference <= 10) {
+                proximityHint = ' 🌡️ Getting warm!';
+            } else if (difference <= 20) {
+                proximityHint = ' ❄️ Getting cold';
+            }
+            
+            showFeedback(`${feedback} ${hint}${proximityHint}`, 'info');
+        }
+
+        function showFeedback(message, type) {
+            let className = 'text-lg font-medium';
+            
+            switch (type) {
+                case 'success':
+                    className += ' text-success';
+                    break;
+                case 'error':
+                    className += ' text-error';
+                    break;
+                case 'info':
+                    className += ' text-accent';
+                    break;
+                default:
+                    className += ' text-text-secondary';
+            }
+            
+            feedbackArea.innerHTML = `<div class="${className}">${message}</div>`;
+            
+            // Add animation
+            feedbackArea.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                feedbackArea.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        function updateGameStats() {
+            guessCountDisplay.textContent = gameState.guessCount;
+            
+            // Update best guess (closest to target)
+            if (gameState.guesses.length > 0) {
+                const bestGuess = gameState.guesses.reduce((best, current) => 
+                    current.difference < best.difference ? current : best
+                );
+                bestGuessDisplay.textContent = bestGuess.value;
+            }
+        }
+
+        function updateGuessHistory() {
+            if (gameState.guesses.length === 0) return;
+            
+            const historyHTML = gameState.guesses.map((guess, index) => {
+                let statusIcon = '';
+                let statusClass = '';
+                
+                if (guess.value === gameState.target) {
+                    statusIcon = '🎯';
+                    statusClass = 'text-success';
+                } else if (guess.value < gameState.target) {
+                    statusIcon = '📈';
+                    statusClass = 'text-accent';
+                } else {
+                    statusIcon = '📉';
+                    statusClass = 'text-accent';
+                }
+                
+                return `
+                    <div class="flex justify-between items-center p-3 bg-secondary-50 rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm text-text-secondary">#${index + 1}</span>
+                            <span class="font-mono font-semibold text-text-primary">${guess.value}</span>
+                            <span class="${statusClass}">${statusIcon}</span>
+                        </div>
+                        <div class="text-sm text-text-secondary">
+                            Diff: ${guess.difference}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            guessList.innerHTML = historyHTML;
+        }
+
+        function updateRangeProgress() {
+            if (gameState.guesses.length === 0) return;
+            
+            const lastGuess = gameState.guesses[gameState.guesses.length - 1];
+            const progress = ((gameState.max - lastGuess.difference) / gameState.max) * 100;
+            document.getElementById('rangeProgress').style.width = `${Math.max(0, Math.min(100, progress))}%`;
+        }
+
+        function updateStreakDisplay() {
+            currentStreakDisplay.textContent = gameState.streak;
+        }
+
+        function updateTips() {
+            const tips = {
+                classic: [
+                    '• Start with 50 for optimal strategy',
+                    '• Use binary search method',
+                    '• Pay attention to the feedback',
+                    '• Narrow down the range systematically'
+                ],
+                timed: [
+                    '• Speed is key - make quick decisions',
+                    '• Start with middle values',
+                    '• Don\'t overthink each guess',
+                    '• Focus on getting close quickly'
+                ],
+                range: [
+                    '• Adjust strategy based on range size',
+                    '• Larger ranges need more systematic approach',
+                    '• Use percentage-based guessing',
+                    '• Stay calm and methodical'
+                ]
+            };
+            
+            const modeTips = tips[gameState.mode] || tips.classic;
+            const tipsContainer = document.getElementById('tipsContainer');
+            tipsContainer.innerHTML = modeTips.map(tip => `<div class="tip-item">${tip}</div>`).join('');
+        }
+
+        function startTimer() {
+            gameState.timer = setInterval(() => {
+                gameState.timeRemaining--;
+                document.getElementById('timeRemaining').textContent = gameState.timeRemaining;
+                
+                if (gameState.timeRemaining <= 0) {
+                    clearInterval(gameState.timer);
+                    handleTimeUp();
+                }
+            }, 1000);
+        }
+
+        function handleTimeUp() {
+            gameState.gameActive = false;
+            guessInput.disabled = true;
+            submitGuessBtn.disabled = true;
+            
+            showFeedback(`⏰ Time's up! The number was ${gameState.target}. You made ${gameState.guessCount} guesses!`, 'info');
+            
+            setTimeout(() => {
+                showGameCompleteModal(60);
+            }, 2000);
+        }
+
+        function showGameCompleteModal(timeTaken) {
+            const message = gameState.mode === 'timed' 
+                ? `Time's up! You made ${gameState.guessCount} successful guesses!`
+                : `You guessed the number ${gameState.target} in ${gameState.guessCount} ${gameState.guessCount === 1 ? 'try' : 'tries'}! Time: ${timeTaken.toFixed(1)}s`;
+            
+            document.getElementById('gameCompleteMessage').textContent = message;
+            gameCompleteModal.classList.remove('hidden');
+            gameCompleteModal.classList.add('flex');
+        }
+
+        function playAgain() {
+            gameCompleteModal.classList.add('hidden');
+            gameCompleteModal.classList.remove('flex');
+            
+            if (gameState.mode === 'timed') {
+                gameState.timeRemaining = 60;
+                document.getElementById('timeRemaining').textContent = '60';
+                startTimer();
+            }
+            
+            initializeGame();
+        }
+
+        function resetGame() {
+            gameState = {
+                mode: 'classic',
+                target: 0,
+                min: 1,
+                max: 100,
+                guesses: [],
+                guessCount: 0,
+                gameActive: false,
+                startTime: null,
+                timeLimit: 60,
+                timeRemaining: 60,
+                timer: null,
+                streak: parseInt(localStorage.getItem('gameStreak') || '0'),
+                gamesWon: parseInt(localStorage.getItem('gamesWon') || '0')
+            };
+            
+            updateStreakDisplay();
+        }
+
+        function updateAchievements() {
+            // First Success Achievement
+            const firstSuccessProgress = Math.min(gameState.gamesWon, 1) * 100;
+            document.getElementById('firstSuccessProgress').style.width = `${firstSuccessProgress}%`;
+            document.getElementById('firstSuccessStatus').textContent = `${Math.min(gameState.gamesWon, 1)}/1`;
+            
+            // Speed Runner Achievement (placeholder - would need actual speed tracking)
+            const speedRunnerProgress = 0; // This would be calculated based on actual speed records
+            document.getElementById('speedRunnerProgress').style.width = `${speedRunnerProgress}%`;
+            document.getElementById('speedRunnerStatus').textContent = `0/1`;
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (!gameCompleteModal.classList.contains('hidden')) {
+                    gameCompleteModal.classList.add('hidden');
+                    gameCompleteModal.classList.remove('flex');
+                }
+            }
+        });
+
+        // Add visual feedback for button clicks
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 100);
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
