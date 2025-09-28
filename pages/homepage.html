@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number Guesser - Challenge Your Mind, Celebrate Your Progress</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Transform your logical thinking with Number Guesser - the brain fitness platform that makes problem-solving fun and rewarding for all ages." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fnumbergue4813back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <header class="bg-surface shadow-subtle sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="w-10 h-10 text-primary mr-3" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="currentColor"/>
+                        <text x="20" y="28" text-anchor="middle" class="fill-white font-bold text-lg">?</text>
+                        <circle cx="12" cy="12" r="2" fill="white" opacity="0.8"/>
+                        <circle cx="28" cy="12" r="2" fill="white" opacity="0.6"/>
+                        <circle cx="20" cy="8" r="1.5" fill="white" opacity="0.4"/>
+                    </svg>
+                    <span class="text-xl font-bold text-text-primary">Number Guesser</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-primary font-medium">Home</a>
+                    <a href="game_interface.html" class="text-text-secondary hover:text-primary transition-colors">Play Game</a>
+                    <a href="leaderboards.html" class="text-text-secondary hover:text-primary transition-colors">Leaderboards</a>
+                    <a href="statistics_center.html" class="text-text-secondary hover:text-primary transition-colors">Statistics</a>
+                    <a href="player_dashboard.html" class="btn-primary">Dashboard</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-lg hover:bg-secondary-100 transition-colors">
+                    <svg class="w-6 h-6 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-primary-50 to-accent-50 overflow-hidden">
+        <div class="absolute inset-0 bg-white/50"></div>
+        <!-- Animated Background Numbers -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-20 left-10 text-6xl font-mono text-primary/10 animate-pulse">42</div>
+            <div class="absolute top-40 right-20 text-4xl font-mono text-accent/10 animate-pulse" style="animation-delay: 0.5s;">7</div>
+            <div class="absolute bottom-32 left-1/4 text-5xl font-mono text-secondary/10 animate-pulse" style="animation-delay: 1s;">99</div>
+            <div class="absolute bottom-20 right-1/3 text-3xl font-mono text-primary/10 animate-pulse" style="animation-delay: 1.5s;">13</div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-text-primary mb-6">
+                    Every Guess Makes You
+                    <span class="text-primary block">Smarter</span>
+                </h1>
+                <p class="text-xl text-text-secondary mb-8 max-w-3xl mx-auto">
+                    Challenge your mind with our brain fitness platform. Logic meets fun in every game, 
+                    celebrating both quick thinking and persistent effort.
+                </p>
+
+                <!-- Quick Play Section -->
+                <div class="bg-surface rounded-2xl shadow-strong p-8 max-w-md mx-auto mb-12">
+                    <h3 class="text-2xl font-semibold text-text-primary mb-4">Try It Now!</h3>
+                    <p class="text-text-secondary mb-6">I'm thinking of a number between 1 and 100...</p>
+                    
+                    <div class="space-y-4">
+                        <input type="number" class="input-field text-center text-2xl font-mono" placeholder="Your guess" min="1" max="100" id="quickGuess" />
+                        <button onclick="handleQuickGuess()" class="btn-primary w-full text-lg">
+                            Make Your Guess
+                        </button>
+                    </div>
+                    
+                    <div id="quickResult" class="mt-4 text-center hidden">
+                        <p class="text-lg font-medium mb-2"></p>
+                        <a href="game_interface.html" class="btn-secondary">Play Full Game</a>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="game_interface.html" class="btn-primary text-lg px-8 py-4">
+                        Start Playing Now
+                    </a>
+                    <a href="player_dashboard.html" class="btn-secondary text-lg px-8 py-4">
+                        View Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="space-y-2">
+                    <div class="text-3xl font-bold text-primary font-mono">1.2M+</div>
+                    <div class="text-text-secondary">Games Played</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-3xl font-bold text-accent font-mono">50K+</div>
+                    <div class="text-text-secondary">Active Players</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-3xl font-bold text-success font-mono">95%</div>
+                    <div class="text-text-secondary">Success Rate</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-3xl font-bold text-secondary-600 font-mono">4.8★</div>
+                    <div class="text-text-secondary">Player Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Modes Section -->
+    <section class="py-20 bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                    Choose Your Challenge
+                </h2>
+                <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+                    From quick mental breaks to competitive challenges, find the perfect game mode for your mood.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Classic Mode -->
+                <div class="card hover:shadow-strong transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
+                    <div class="w-16 h-16 bg-primary-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary-200 transition-colors">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-text-primary mb-3">Classic Mode</h3>
+                    <p class="text-text-secondary mb-6">The timeless guessing game. Perfect for beginners and casual players.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-accent font-medium">Most Popular</span>
+                        <a href="game_interface.html" class="text-primary font-medium hover:text-primary-700 transition-colors">
+                            Play Now →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Timed Challenge -->
+                <div class="card hover:shadow-strong transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
+                    <div class="w-16 h-16 bg-accent-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent-200 transition-colors">
+                        <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-text-primary mb-3">Timed Challenge</h3>
+                    <p class="text-text-secondary mb-6">Race against the clock. How many numbers can you guess in 60 seconds?</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-error font-medium">High Intensity</span>
+                        <a href="game_interface.html" class="text-primary font-medium hover:text-primary-700 transition-colors">
+                            Play Now →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Range Master -->
+                <div class="card hover:shadow-strong transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
+                    <div class="w-16 h-16 bg-success-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-success-200 transition-colors">
+                        <svg class="w-8 h-8 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-text-primary mb-3">Range Master</h3>
+                    <p class="text-text-secondary mb-6">Custom number ranges from 1-10 to 1-10,000. Test your limits!</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-success font-medium">Customizable</span>
+                        <a href="game_interface.html" class="text-primary font-medium hover:text-primary-700 transition-colors">
+                            Play Now →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard Preview -->
+    <section class="py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                    Top Players This Week
+                </h2>
+                <p class="text-xl text-text-secondary">
+                    See where you rank among the best number guessers
+                </p>
+            </div>
+
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-gradient-to-r from-accent-50 to-primary-50 rounded-2xl p-8">
+                    <div class="space-y-4">
+                        <!-- Top 3 Players -->
+                        <div class="flex items-center justify-between p-4 bg-surface rounded-xl shadow-subtle">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                                    <span class="text-white font-bold text-sm">1</span>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="Player avatar" class="w-10 h-10 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div>
+                                    <div class="font-semibold text-text-primary">Alex Chen</div>
+                                    <div class="text-sm text-text-secondary">Perfect Guesser</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-bold text-accent font-mono">2,847</div>
+                                <div class="text-sm text-text-secondary">points</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-surface rounded-xl shadow-subtle">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-secondary-400 rounded-full flex items-center justify-center">
+                                    <span class="text-white font-bold text-sm">2</span>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&h=40&fit=crop&crop=face" alt="Player avatar" class="w-10 h-10 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div>
+                                    <div class="font-semibold text-text-primary">Sarah Johnson</div>
+                                    <div class="text-sm text-text-secondary">Speed Demon</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-bold text-secondary-600 font-mono">2,634</div>
+                                <div class="text-sm text-text-secondary">points</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-surface rounded-xl shadow-subtle">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-accent-600 rounded-full flex items-center justify-center">
+                                    <span class="text-white font-bold text-sm">3</span>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Player avatar" class="w-10 h-10 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div>
+                                    <div class="font-semibold text-text-primary">Mike Rodriguez</div>
+                                    <div class="text-sm text-text-secondary">Logic Master</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-bold text-accent-600 font-mono">2,401</div>
+                                <div class="text-sm text-text-secondary">points</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-8">
+                        <a href="leaderboards.html" class="btn-primary">
+                            View Full Leaderboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievement Showcase -->
+    <section class="py-20 bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                    Unlock Achievements
+                </h2>
+                <p class="text-xl text-text-secondary">
+                    Celebrate your progress with badges and milestones
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <!-- Achievement 1 -->
+                <div class="card-achievement text-center group hover:scale-105 transition-transform">
+                    <div class="w-20 h-20 bg-gradient-to-br from-accent to-accent-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:shadow-achievement transition-all">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">First Success</h3>
+                    <p class="text-text-secondary text-sm">Complete your first number guess</p>
+                </div>
+
+                <!-- Achievement 2 -->
+                <div class="card-achievement text-center group hover:scale-105 transition-transform">
+                    <div class="w-20 h-20 bg-gradient-to-br from-primary to-primary-700 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:shadow-achievement transition-all">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Speed Runner</h3>
+                    <p class="text-text-secondary text-sm">Guess a number in under 10 seconds</p>
+                </div>
+
+                <!-- Achievement 3 -->
+                <div class="card-achievement text-center group hover:scale-105 transition-transform">
+                    <div class="w-20 h-20 bg-gradient-to-br from-success to-success-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:shadow-achievement transition-all">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 11H7v6h2v-6zm4 0h-2v6h2v-6zm4 0h-2v6h2v-6zm2.5-9H19v2h-1.5v17.5c0 .83-.67 1.5-1.5 1.5h-9c-.83 0-1.5-.67-1.5-1.5V4H4V2h4.5l1-1h5l1 1H20v2h-1.5V4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Perfect Streak</h3>
+                    <p class="text-text-secondary text-sm">Win 10 games in a row</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-700 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Logo & Description -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="w-8 h-8 text-accent mr-2" viewBox="0 0 40 40" fill="none">
+                            <rect width="40" height="40" rx="8" fill="currentColor"/>
+                            <text x="20" y="28" text-anchor="middle" class="fill-white font-bold text-lg">?</text>
+                        </svg>
+                        <span class="text-xl font-bold">Number Guesser</span>
+                    </div>
+                    <p class="text-secondary-300 mb-4 max-w-md">
+                        Challenge your mind, celebrate your progress. Logic meets fun in every game.
+                    </p>
+                    <div class="text-sm text-secondary-400">
+                        © 2025 Number Guesser. All Rights Reserved.
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-secondary-300">
+                        <li><a href="game_interface.html" class="hover:text-white transition-colors">Play Game</a></li>
+                        <li><a href="leaderboards.html" class="hover:text-white transition-colors">Leaderboards</a></li>
+                        <li><a href="statistics_center.html" class="hover:text-white transition-colors">Statistics</a></li>
+                        <li><a href="player_dashboard.html" class="hover:text-white transition-colors">Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-secondary-300">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Quick guess functionality
+        let quickTarget = Math.floor(Math.random() * 100) + 1;
+        let quickGuesses = 0;
+
+        function handleQuickGuess() {
+            const guessInput = document.getElementById('quickGuess');
+            const resultDiv = document.getElementById('quickResult');
+            const resultText = resultDiv.querySelector('p');
+            
+            const guess = parseInt(guessInput.value);
+            quickGuesses++;
+
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                resultText.textContent = 'Please enter a number between 1 and 100!';
+                resultText.className = 'text-lg font-medium mb-2 text-error';
+                resultDiv.classList.remove('hidden');
+                return;
+            }
+
+            if (guess === quickTarget) {
+                resultText.textContent = `🎉 Correct! You got it in ${quickGuesses} ${quickGuesses === 1 ? 'guess' : 'guesses'}!`;
+                resultText.className = 'text-lg font-medium mb-2 text-success';
+                guessInput.disabled = true;
+            } else if (guess < quickTarget) {
+                resultText.textContent = `📈 Too low! Try a higher number.`;
+                resultText.className = 'text-lg font-medium mb-2 text-accent';
+            } else {
+                resultText.textContent = `📉 Too high! Try a lower number.`;
+                resultText.className = 'text-lg font-medium mb-2 text-accent';
+            }
+
+            resultDiv.classList.remove('hidden');
+            guessInput.value = '';
+        }
+
+        // Enter key support for quick guess
+        document.getElementById('quickGuess').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleQuickGuess();
+            }
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.md\\:hidden button').addEventListener('click', function() {
+            // Mobile menu implementation would go here
+            console.log('Mobile menu clicked');
+        });
+
+        // Add hover effects to game mode cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-4px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Management - Number Guesser</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Manage your Number Guesser profile, customize your avatar, and connect with friends in the brain fitness community." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fnumbergue4813back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <header class="bg-surface shadow-subtle sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="w-10 h-10 text-primary mr-3" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="currentColor"/>
+                        <text x="20" y="28" text-anchor="middle" class="fill-white font-bold text-lg">?</text>
+                        <circle cx="12" cy="12" r="2" fill="white" opacity="0.8"/>
+                        <circle cx="28" cy="12" r="2" fill="white" opacity="0.6"/>
+                        <circle cx="20" cy="8" r="1.5" fill="white" opacity="0.4"/>
+                    </svg>
+                    <span class="text-xl font-bold text-text-primary">Number Guesser</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="game_interface.html" class="text-text-secondary hover:text-primary transition-colors">Play Game</a>
+                    <a href="leaderboards.html" class="text-text-secondary hover:text-primary transition-colors">Leaderboards</a>
+                    <a href="statistics_center.html" class="text-text-secondary hover:text-primary transition-colors">Statistics</a>
+                    <a href="player_dashboard.html" class="text-text-secondary hover:text-primary transition-colors">Dashboard</a>
+                    <a href="profile_management.html" class="text-primary font-medium">Profile</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-lg hover:bg-secondary-100 transition-colors">
+                    <svg class="w-6 h-6 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Profile Header -->
+    <section class="bg-gradient-to-br from-primary-50 to-accent-50 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <!-- Avatar Section -->
+                <div class="relative">
+                    <div class="w-32 h-32 bg-gradient-to-br from-primary to-primary-700 rounded-full flex items-center justify-center text-white text-4xl font-bold shadow-strong">
+                        AC
+                    </div>
+                    <button class="absolute -bottom-2 -right-2 w-10 h-10 bg-accent rounded-full flex items-center justify-center text-white shadow-strong hover:bg-accent-600 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Profile Info -->
+                <div class="text-center md:text-left">
+                    <h1 class="text-3xl font-bold text-text-primary mb-2">Alex Chen</h1>
+                    <p class="text-text-secondary mb-4">Perfect Guesser • Member since March 2024</p>
+                    <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                        <div class="bg-surface px-4 py-2 rounded-lg shadow-subtle">
+                            <div class="text-2xl font-bold text-primary font-mono">2,847</div>
+                            <div class="text-sm text-text-secondary">Total Points</div>
+                        </div>
+                        <div class="bg-surface px-4 py-2 rounded-lg shadow-subtle">
+                            <div class="text-2xl font-bold text-accent font-mono">156</div>
+                            <div class="text-sm text-text-secondary">Games Won</div>
+                        </div>
+                        <div class="bg-surface px-4 py-2 rounded-lg shadow-subtle">
+                            <div class="text-2xl font-bold text-success font-mono">23</div>
+                            <div class="text-sm text-text-secondary">Achievements</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Left Column - Profile Settings -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Personal Information -->
+                <div class="card">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-semibold text-text-primary">Personal Information</h2>
+                        <button class="btn-secondary">Edit Profile</button>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-text-secondary mb-2">Display Name</label>
+                            <input type="text" value="Alex Chen" class="input-field" readonly />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-text-secondary mb-2">Username</label>
+                            <input type="text" value="@alexchen_guesser" class="input-field" readonly />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-text-secondary mb-2">Email</label>
+                            <input type="email" value="alex.chen@email.com" class="input-field" readonly />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-text-secondary mb-2">Location</label>
+                            <input type="text" value="San Francisco, CA" class="input-field" readonly />
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <label class="block text-sm font-medium text-text-secondary mb-2">Bio</label>
+                        <textarea class="input-field h-24" readonly placeholder="Tell the community about yourself...">Logic enthusiast and number pattern detective. Love the thrill of finding the perfect guess!</textarea>
+                    </div>
+                </div>
+
+                <!-- Avatar Customization -->
+                <div class="card">
+                    <h2 class="text-2xl font-semibold text-text-primary mb-6">Avatar Customization</h2>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                        <!-- Current Avatar -->
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-700 rounded-full flex items-center justify-center text-white text-xl font-bold mx-auto mb-2 ring-4 ring-primary-200">
+                                AC
+                            </div>
+                            <span class="text-sm text-text-secondary">Current</span>
+                        </div>
+                        
+                        <!-- Alternative Avatars -->
+                        <div class="text-center cursor-pointer hover:scale-105 transition-transform">
+                            <div class="w-16 h-16 bg-gradient-to-br from-accent to-accent-600 rounded-full flex items-center justify-center text-white text-xl font-bold mx-auto mb-2">
+                                AC
+                            </div>
+                            <span class="text-sm text-text-secondary">Golden</span>
+                        </div>
+                        
+                        <div class="text-center cursor-pointer hover:scale-105 transition-transform">
+                            <div class="w-16 h-16 bg-gradient-to-br from-success to-success-600 rounded-full flex items-center justify-center text-white text-xl font-bold mx-auto mb-2">
+                                AC
+                            </div>
+                            <span class="text-sm text-text-secondary">Emerald</span>
+                        </div>
+                        
+                        <div class="text-center cursor-pointer hover:scale-105 transition-transform opacity-50">
+                            <div class="w-16 h-16 bg-gradient-to-br from-secondary-400 to-secondary-600 rounded-full flex items-center justify-center text-white text-xl font-bold mx-auto mb-2">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs text-text-secondary">Unlock at 50 wins</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-accent-50 p-4 rounded-lg">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-accent mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            <span class="text-accent font-medium">Unlock new avatar styles by earning achievements!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Preferences -->
+                <div class="card">
+                    <h2 class="text-2xl font-semibold text-text-primary mb-6">Game Preferences</h2>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-text-secondary mb-2">Default Difficulty</label>
+                            <select class="input-field">
+                                <option>Easy (1-50)</option>
+                                <option selected>Medium (1-100)</option>
+                                <option>Hard (1-500)</option>
+                                <option>Expert (1-1000)</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-text-secondary mb-2">Preferred Game Mode</label>
+                            <select class="input-field">
+                                <option selected>Classic Mode</option>
+                                <option>Timed Challenge</option>
+                                <option>Range Master</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="flex items-center justify-between">
+                                <span class="text-text-primary">Sound Effects</span>
+                                <button class="w-12 h-6 bg-primary rounded-full relative transition-colors">
+                                    <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 right-0.5 transition-transform"></div>
+                                </button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-text-primary">Vibration Feedback</span>
+                                <button class="w-12 h-6 bg-primary rounded-full relative transition-colors">
+                                    <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 right-0.5 transition-transform"></div>
+                                </button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-text-primary">Auto-save Progress</span>
+                                <button class="w-12 h-6 bg-primary rounded-full relative transition-colors">
+                                    <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 right-0.5 transition-transform"></div>
+                                </button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-text-primary">Show Hints</span>
+                                <button class="w-12 h-6 bg-secondary-300 rounded-full relative transition-colors">
+                                    <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform"></div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy & Security -->
+                <div class="card">
+                    <h2 class="text-2xl font-semibold text-text-primary mb-6">Privacy & Security</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-text-primary block">Profile Visibility</span>
+                                    <span class="text-sm text-text-secondary">Who can see your profile</span>
+                                </div>
+                                <select class="input-field w-32">
+                                    <option>Public</option>
+                                    <option selected>Friends</option>
+                                    <option>Private</option>
+                                </select>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-text-primary block">Show Statistics</span>
+                                    <span class="text-sm text-text-secondary">Display your game stats</span>
+                                </div>
+                                <button class="w-12 h-6 bg-primary rounded-full relative transition-colors">
+                                    <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 right-0.5 transition-transform"></div>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-secondary-200 pt-6">
+                            <h3 class="text-lg font-semibold text-text-primary mb-4">Notification Preferences</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-text-primary">Achievement Notifications</span>
+                                    <button class="w-12 h-6 bg-primary rounded-full relative transition-colors">
+                                        <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 right-0.5 transition-transform"></div>
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <span class="text-text-primary">Friend Challenges</span>
+                                    <button class="w-12 h-6 bg-primary rounded-full relative transition-colors">
+                                        <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 right-0.5 transition-transform"></div>
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-center justify-between">
+                                    <span class="text-text-primary">Leaderboard Updates</span>
+                                    <button class="w-12 h-6 bg-secondary-300 rounded-full relative transition-colors">
+                                        <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform"></div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-secondary-200 pt-6">
+                            <div class="flex gap-4">
+                                <button class="btn-secondary">Change Password</button>
+                                <button class="btn-secondary">Two-Factor Auth</button>
+                                <button class="text-error hover:text-error-600 font-medium">Delete Account</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Social & Achievements -->
+            <div class="space-y-8">
+                <!-- Achievement Showcase -->
+                <div class="card">
+                    <h2 class="text-xl font-semibold text-text-primary mb-4">Recent Achievements</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3 p-3 bg-accent-50 rounded-lg">
+                            <div class="w-12 h-12 bg-gradient-to-br from-accent to-accent-600 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-text-primary">Perfect Streak</div>
+                                <div class="text-sm text-text-secondary">Won 10 games in a row</div>
+                                <div class="text-xs text-accent">Earned 2 days ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 p-3 bg-primary-50 rounded-lg">
+                            <div class="w-12 h-12 bg-gradient-to-br from-primary to-primary-700 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-text-primary">Speed Demon</div>
+                                <div class="text-sm text-text-secondary">Guess in under 5 seconds</div>
+                                <div class="text-xs text-primary">Earned 1 week ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 p-3 bg-success-50 rounded-lg">
+                            <div class="w-12 h-12 bg-gradient-to-br from-success to-success-600 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 11H7v6h2v-6zm4 0h-2v6h2v-6zm4 0h-2v6h2v-6zm2.5-9H19v2h-1.5v17.5c0 .83-.67 1.5-1.5 1.5h-9c-.83 0-1.5-.67-1.5-1.5V4H4V2h4.5l1-1h5l1 1H20v2h-1.5V4z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-text-primary">Century Club</div>
+                                <div class="text-sm text-text-secondary">Play 100 games</div>
+                                <div class="text-xs text-success">Earned 2 weeks ago</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <a href="javascript:void(0)" class="text-primary font-medium hover:text-primary-700 transition-colors">
+                            View All Achievements →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Social Connections -->
+                <div class="card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold text-text-primary">Friends</h2>
+                        <button class="btn-primary text-sm px-4 py-2">Add Friends</button>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&h=40&fit=crop&crop=face" alt="Friend avatar" class="w-10 h-10 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div>
+                                    <div class="font-medium text-text-primary">Sarah Johnson</div>
+                                    <div class="text-sm text-success">Online now</div>
+                                </div>
+                            </div>
+                            <button class="btn-secondary text-sm px-3 py-1">Challenge</button>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Friend avatar" class="w-10 h-10 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div>
+                                    <div class="font-medium text-text-primary">Mike Rodriguez</div>
+                                    <div class="text-sm text-text-secondary">Last seen 2h ago</div>
+                                </div>
+                            </div>
+                            <button class="btn-secondary text-sm px-3 py-1">Challenge</button>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?w=40&h=40&fit=crop&crop=face" alt="Friend avatar" class="w-10 h-10 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div>
+                                    <div class="font-medium text-text-primary">Emma Wilson</div>
+                                    <div class="text-sm text-text-secondary">Last seen 1d ago</div>
+                                </div>
+                            </div>
+                            <button class="btn-secondary text-sm px-3 py-1">Challenge</button>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t border-secondary-200">
+                        <div class="text-center">
+                            <span class="text-sm text-text-secondary">12 friends total</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Sharing -->
+                <div class="card">
+                    <h2 class="text-xl font-semibold text-text-primary mb-4">Share Your Progress</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-r from-primary-50 to-accent-50 p-4 rounded-lg">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-primary font-mono mb-1">2,847</div>
+                                <div class="text-sm text-text-secondary mb-3">Total Points Earned</div>
+                                <div class="flex justify-center space-x-2">
+                                    <button class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-colors">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                                        </svg>
+                                    </button>
+                                    <button class="w-8 h-8 bg-blue-800 rounded-full flex items-center justify-center text-white hover:bg-blue-900 transition-colors">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                                        </svg>
+                                    </button>
+                                    <button class="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700 transition-colors">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full btn-secondary">Generate Achievement Card</button>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <h2 class="text-xl font-semibold text-text-primary mb-4">Quick Actions</h2>
+                    
+                    <div class="space-y-3">
+                        <a href="game_interface.html" class="block w-full btn-primary text-center">
+                            Start New Game
+                        </a>
+                        <a href="statistics_center.html" class="block w-full btn-secondary text-center">
+                            View Detailed Stats
+                        </a>
+                        <a href="leaderboards.html" class="block w-full btn-secondary text-center">
+                            Check Leaderboards
+                        </a>
+                        <button class="w-full btn-secondary">Export Game Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-700 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Logo & Description -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="w-8 h-8 text-accent mr-2" viewBox="0 0 40 40" fill="none">
+                            <rect width="40" height="40" rx="8" fill="currentColor"/>
+                            <text x="20" y="28" text-anchor="middle" class="fill-white font-bold text-lg">?</text>
+                        </svg>
+                        <span class="text-xl font-bold">Number Guesser</span>
+                    </div>
+                    <p class="text-secondary-300 mb-4 max-w-md">
+                        Challenge your mind, celebrate your progress. Logic meets fun in every game.
+                    </p>
+                    <div class="text-sm text-secondary-400">
+                        © 2025 Number Guesser. All Rights Reserved.
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-secondary-300">
+                        <li><a href="game_interface.html" class="hover:text-white transition-colors">Play Game</a></li>
+                        <li><a href="leaderboards.html" class="hover:text-white transition-colors">Leaderboards</a></li>
+                        <li><a href="statistics_center.html" class="hover:text-white transition-colors">Statistics</a></li>
+                        <li><a href="player_dashboard.html" class="hover:text-white transition-colors">Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-secondary-300">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle switches functionality
+        document.querySelectorAll('button[class*="rounded-full"]').forEach(toggle => {
+            if (toggle.querySelector('div')) {
+                toggle.addEventListener('click', function() {
+                    const isActive = this.classList.contains('bg-primary');
+                    const slider = this.querySelector('div');
+                    
+                    if (isActive) {
+                        this.classList.remove('bg-primary');
+                        this.classList.add('bg-secondary-300');
+                        slider.classList.remove('right-0.5');
+                        slider.classList.add('left-0.5');
+                    } else {
+                        this.classList.remove('bg-secondary-300');
+                        this.classList.add('bg-primary');
+                        slider.classList.remove('left-0.5');
+                        slider.classList.add('right-0.5');
+                    }
+                });
+            }
+        });
+
+        // Avatar selection
+        document.querySelectorAll('[class*="cursor-pointer"]').forEach(avatar => {
+            avatar.addEventListener('click', function() {
+                // Remove current selection
+                document.querySelectorAll('.ring-4').forEach(el => {
+                    el.classList.remove('ring-4', 'ring-primary-200');
+                });
+                
+                // Add selection to clicked avatar
+                const avatarDiv = this.querySelector('div');
+                if (avatarDiv && !this.classList.contains('opacity-50')) {
+                    avatarDiv.classList.add('ring-4', 'ring-primary-200');
+                }
+            });
+        });
+
+        // Social sharing buttons
+        document.querySelectorAll('[class*="bg-blue-"], [class*="bg-green-"]').forEach(button => {
+            button.addEventListener('click', function() {
+                const platform = this.classList.contains('bg-blue-600') ? 'Twitter' : 
+                               this.classList.contains('bg-blue-800') ? 'Facebook' : 'WhatsApp';
+                
+                // Simulate sharing
+                const message = `Just earned 2,847 points on Number Guesser! 🎯 Challenge your mind and celebrate your progress. #NumberGuesser #BrainFitness`;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Number Guesser Achievement',
+                        text: message,
+                        url: window.location.origin
+                    });
+                } else {
+                    // Fallback for browsers without Web Share API
+                    const shareUrl = platform === 'Twitter' ? 
+                        `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}` :
+                        platform === 'Facebook' ?
+                        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.origin)}` :
+                        `https://wa.me/?text=${encodeURIComponent(message)}`;
+                    
+                    window.open(shareUrl, '_blank', 'width=600,height=400');
+                }
+            });
+        });
+
+        // Friend challenge buttons
+        document.querySelectorAll('button:contains("Challenge")').forEach(button => {
+            button.addEventListener('click', function() {
+                const friendName = this.closest('div').querySelector('.font-medium').textContent;
+                alert(`Challenge sent to ${friendName}! They'll receive a notification to play against your best score.`);
+            });
+        });
+
+        // Generate achievement card
+        document.querySelector('button:contains("Generate Achievement Card")').addEventListener('click', function() {
+            // Simulate generating a shareable achievement card
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 400;
+            canvas.height = 300;
+            
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, 400, 300);
+            gradient.addColorStop(0, '#EFF6FF');
+            gradient.addColorStop(1, '#FFFBEB');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 400, 300);
+            
+            // Add text
+            ctx.fillStyle = '#1E293B';
+            ctx.font = 'bold 24px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText('Alex Chen', 200, 100);
+            
+            ctx.font = '18px Inter';
+            ctx.fillText('2,847 Points Earned', 200, 140);
+            
+            ctx.font = '14px Inter';
+            ctx.fillStyle = '#64748B';
+            ctx.fillText('Number Guesser - Brain Fitness Platform', 200, 180);
+            
+            // Convert to blob and download
+            canvas.toBlob(blob => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'number-guesser-achievement.png';
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.md\\:hidden button').addEventListener('click', function() {
+            console.log('Mobile menu clicked');
+        });
+
+        // Form validation for profile editing
+        function enableProfileEditing() {
+            const inputs = document.querySelectorAll('input[readonly], textarea[readonly]');
+            inputs.forEach(input => {
+                input.removeAttribute('readonly');
+                input.classList.add('border-primary-500', 'focus:ring-primary-500');
+            });
+            
+            // Change button text
+            const editButton = document.querySelector('button:contains("Edit Profile")');
+            if (editButton) {
+                editButton.textContent = 'Save Changes';
+                editButton.classList.remove('btn-secondary');
+                editButton.classList.add('btn-primary');
+            }
+        }
+
+        // Add click handler for edit profile button
+        document.querySelector('button:contains("Edit Profile")')?.addEventListener('click', enableProfileEditing);
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

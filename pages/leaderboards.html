@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leaderboards - Number Guesser</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Compete with players worldwide on Number Guesser leaderboards. Track rankings, achievements, and challenge friends in this brain fitness gaming community." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fnumbergue4813back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <header class="bg-surface shadow-subtle sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="w-10 h-10 text-primary mr-3" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="currentColor"/>
+                        <text x="20" y="28" text-anchor="middle" class="fill-white font-bold text-lg">?</text>
+                        <circle cx="12" cy="12" r="2" fill="white" opacity="0.8"/>
+                        <circle cx="28" cy="12" r="2" fill="white" opacity="0.6"/>
+                        <circle cx="20" cy="8" r="1.5" fill="white" opacity="0.4"/>
+                    </svg>
+                    <span class="text-xl font-bold text-text-primary">Number Guesser</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="game_interface.html" class="text-text-secondary hover:text-primary transition-colors">Play Game</a>
+                    <a href="leaderboards.html" class="text-primary font-medium">Leaderboards</a>
+                    <a href="statistics_center.html" class="text-text-secondary hover:text-primary transition-colors">Statistics</a>
+                    <a href="player_dashboard.html" class="btn-primary">Dashboard</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-lg hover:bg-secondary-100 transition-colors">
+                    <svg class="w-6 h-6 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-primary-50 to-accent-50 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
+                    Global Leaderboards
+                </h1>
+                <p class="text-xl text-text-secondary mb-8 max-w-3xl mx-auto">
+                    Compete with the best minds worldwide. Track your progress, challenge friends, and celebrate achievements in our thriving gaming community.
+                </p>
+                
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                    <div class="bg-surface rounded-xl p-4 shadow-subtle">
+                        <div class="text-2xl font-bold text-primary font-mono">50,247</div>
+                        <div class="text-sm text-text-secondary">Active Players</div>
+                    </div>
+                    <div class="bg-surface rounded-xl p-4 shadow-subtle">
+                        <div class="text-2xl font-bold text-accent font-mono">1.2M+</div>
+                        <div class="text-sm text-text-secondary">Games Played</div>
+                    </div>
+                    <div class="bg-surface rounded-xl p-4 shadow-subtle">
+                        <div class="text-2xl font-bold text-success font-mono">24h</div>
+                        <div class="text-sm text-text-secondary">Live Updates</div>
+                    </div>
+                    <div class="bg-surface rounded-xl p-4 shadow-subtle">
+                        <div class="text-2xl font-bold text-secondary-600 font-mono">127</div>
+                        <div class="text-sm text-text-secondary">Countries</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Controls -->
+    <section class="py-8 bg-surface border-b border-secondary-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-6 items-center justify-between">
+                <!-- Time Period Filter -->
+                <div class="flex items-center space-x-4">
+                    <span class="text-text-secondary font-medium">Time Period:</span>
+                    <div class="flex bg-secondary-100 rounded-lg p-1">
+                        <button class="filter-btn active" data-period="today">Today</button>
+                        <button class="filter-btn" data-period="week">This Week</button>
+                        <button class="filter-btn" data-period="month">This Month</button>
+                        <button class="filter-btn" data-period="all">All Time</button>
+                    </div>
+                </div>
+
+                <!-- Game Mode Filter -->
+                <div class="flex items-center space-x-4">
+                    <span class="text-text-secondary font-medium">Game Mode:</span>
+                    <select class="input-field max-w-xs" id="gameModeFilter">
+                        <option value="all">All Modes</option>
+                        <option value="classic">Classic Mode</option>
+                        <option value="timed">Timed Challenge</option>
+                        <option value="range">Range Master</option>
+                        <option value="multiplayer">Multiplayer</option>
+                    </select>
+                </div>
+
+                <!-- View Toggle -->
+                <div class="flex items-center space-x-4">
+                    <span class="text-text-secondary font-medium">View:</span>
+                    <div class="flex bg-secondary-100 rounded-lg p-1">
+                        <button class="view-btn active" data-view="global">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Global
+                        </button>
+                        <button class="view-btn" data-view="friends">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                            </svg>
+                            Friends
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Leaderboard Content -->
+    <section class="py-12 bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-8">
+                <!-- Main Leaderboard -->
+                <div class="lg:col-span-3">
+                    <!-- Top 3 Podium -->
+                    <div class="bg-surface rounded-2xl p-8 mb-8 shadow-strong">
+                        <h2 class="text-2xl font-bold text-text-primary mb-8 text-center">Champions Podium</h2>
+                        
+                        <div class="flex items-end justify-center space-x-8 mb-8">
+                            <!-- 2nd Place -->
+                            <div class="text-center">
+                                <div class="relative mb-4">
+                                    <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?w=80&h=80&fit=crop&crop=face" alt="2nd place player" class="w-16 h-16 rounded-full object-cover mx-auto border-4 border-secondary-400" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    <div class="absolute -top-2 -right-2 w-8 h-8 bg-secondary-400 rounded-full flex items-center justify-center">
+                                        <span class="text-white font-bold text-sm">2</span>
+                                    </div>
+                                </div>
+                                <div class="bg-secondary-400 h-20 w-24 rounded-t-lg flex items-end justify-center pb-2">
+                                    <span class="text-white font-bold">2nd</span>
+                                </div>
+                                <div class="mt-2">
+                                    <div class="font-semibold text-text-primary">Sarah Johnson</div>
+                                    <div class="text-accent font-mono font-bold">2,634 pts</div>
+                                    <div class="text-xs text-text-secondary">Speed Demon</div>
+                                </div>
+                            </div>
+
+                            <!-- 1st Place -->
+                            <div class="text-center">
+                                <div class="relative mb-4">
+                                    <img src="https://images.pixabay.com/photo/2016/11/21/12/42/beard-1845166_1280.jpg?w=80&h=80&fit=crop&crop=face" alt="1st place player" class="w-20 h-20 rounded-full object-cover mx-auto border-4 border-accent" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    <div class="absolute -top-2 -right-2 w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="bg-accent h-28 w-24 rounded-t-lg flex items-end justify-center pb-2">
+                                    <span class="text-white font-bold">1st</span>
+                                </div>
+                                <div class="mt-2">
+                                    <div class="font-semibold text-text-primary">Alex Chen</div>
+                                    <div class="text-accent font-mono font-bold">2,847 pts</div>
+                                    <div class="text-xs text-text-secondary">Perfect Guesser</div>
+                                </div>
+                            </div>
+
+                            <!-- 3rd Place -->
+                            <div class="text-center">
+                                <div class="relative mb-4">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt="3rd place player" class="w-16 h-16 rounded-full object-cover mx-auto border-4 border-accent-600" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    <div class="absolute -top-2 -right-2 w-8 h-8 bg-accent-600 rounded-full flex items-center justify-center">
+                                        <span class="text-white font-bold text-sm">3</span>
+                                    </div>
+                                </div>
+                                <div class="bg-accent-600 h-16 w-24 rounded-t-lg flex items-end justify-center pb-2">
+                                    <span class="text-white font-bold">3rd</span>
+                                </div>
+                                <div class="mt-2">
+                                    <div class="font-semibold text-text-primary">Mike Rodriguez</div>
+                                    <div class="text-accent font-mono font-bold">2,401 pts</div>
+                                    <div class="text-xs text-text-secondary">Logic Master</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Challenge Buttons -->
+                        <div class="flex justify-center space-x-4">
+                            <button class="btn-primary">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                Challenge Champion
+                            </button>
+                            <button class="btn-secondary">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                                </svg>
+                                Share Achievement
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Full Rankings Table -->
+                    <div class="bg-surface rounded-2xl shadow-strong overflow-hidden">
+                        <div class="p-6 border-b border-secondary-200">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-semibold text-text-primary">Full Rankings</h3>
+                                <div class="flex items-center space-x-2 text-sm text-text-secondary">
+                                    <svg class="w-4 h-4 text-success animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                    <span>Live Updates</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-secondary-50">
+                                    <tr>
+                                        <th class="px-6 py-4 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Rank</th>
+                                        <th class="px-6 py-4 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Player</th>
+                                        <th class="px-6 py-4 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Score</th>
+                                        <th class="px-6 py-4 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Games</th>
+                                        <th class="px-6 py-4 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Avg. Guesses</th>
+                                        <th class="px-6 py-4 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Streak</th>
+                                        <th class="px-6 py-4 text-left text-xs font-medium text-text-secondary uppercase tracking-wider">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-secondary-200">
+                                    <!-- Rank 4 -->
+                                    <tr class="hover:bg-secondary-50 transition-colors">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <span class="text-lg font-bold text-text-primary">4</span>
+                                                <svg class="w-4 h-4 ml-2 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12"/>
+                                                </svg>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <img src="https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?w=40&h=40&fit=crop&crop=face" alt="Player avatar" class="w-10 h-10 rounded-full object-cover mr-3" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                                <div>
+                                                    <div class="font-semibold text-text-primary">Emma Wilson</div>
+                                                    <div class="text-sm text-text-secondary">Quick Thinker</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="text-lg font-mono font-bold text-primary">2,298</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-text-secondary">147</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-text-secondary">4.2</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success-100 text-success-600">
+                                                🔥 12
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <button class="text-primary hover:text-primary-700 font-medium text-sm">Challenge</button>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Rank 5 -->
+                                    <tr class="hover:bg-secondary-50 transition-colors">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <span class="text-lg font-bold text-text-primary">5</span>
+                                                <svg class="w-4 h-4 ml-2 text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 13l-5 5m0 0l-5-5m5 5V6"/>
+                                                </svg>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <img src="https://images.pixabay.com/photo/2016/11/18/19/07/happy-1836445_1280.jpg?w=40&h=40&fit=crop&crop=face" alt="Player avatar" class="w-10 h-10 rounded-full object-cover mr-3" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                                <div>
+                                                    <div class="font-semibold text-text-primary">David Kim</div>
+                                                    <div class="text-sm text-text-secondary">Pattern Hunter</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="text-lg font-mono font-bold text-primary">2,156</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-text-secondary">132</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-text-secondary">3.8</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent-100 text-accent-600">
+                                                🔥 8
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <button class="text-primary hover:text-primary-700 font-medium text-sm">Challenge</button>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Your Rank (Highlighted) -->
+                                    <tr class="bg-primary-50 border-l-4 border-primary">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <span class="text-lg font-bold text-primary">12</span>
+                                                <span class="ml-2 text-xs text-primary font-medium">YOU</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="Your avatar" class="w-10 h-10 rounded-full object-cover mr-3 border-2 border-primary" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                                <div>
+                                                    <div class="font-semibold text-primary">You (Player123)</div>
+                                                    <div class="text-sm text-primary">Rising Star</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="text-lg font-mono font-bold text-primary">1,847</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-primary">89</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-primary">5.1</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-600">
+                                                🔥 5
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <a href="player_dashboard.html" class="text-primary hover:text-primary-700 font-medium text-sm">View Profile</a>
+                                        </td>
+                                    </tr>
+
+                                    <!-- More ranks -->
+                                    <tr class="hover:bg-secondary-50 transition-colors">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="text-lg font-bold text-text-primary">13</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?w=40&h=40&fit=crop&crop=face" alt="Player avatar" class="w-10 h-10 rounded-full object-cover mr-3" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                                <div>
+                                                    <div class="font-semibold text-text-primary">Lisa Zhang</div>
+                                                    <div class="text-sm text-text-secondary">Number Ninja</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="text-lg font-mono font-bold text-primary">1,823</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-text-secondary">95</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-text-secondary">4.7</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-100 text-secondary-600">
+                                                3
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <button class="text-primary hover:text-primary-700 font-medium text-sm">Challenge</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Load More -->
+                        <div class="p-6 text-center border-t border-secondary-200">
+                            <button class="btn-secondary">
+                                Load More Rankings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="lg:col-span-1 space-y-6">
+                    <!-- Achievement Spotlight -->
+                    <div class="card">
+                        <h3 class="text-lg font-semibold text-text-primary mb-4">Achievement Spotlight</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3 p-3 bg-accent-50 rounded-lg">
+                                <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-text-primary">Perfect Week</div>
+                                    <div class="text-sm text-text-secondary">Win every game for 7 days</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-3 p-3 bg-primary-50 rounded-lg">
+                                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-text-primary">Lightning Fast</div>
+                                    <div class="text-sm text-text-secondary">Guess in under 5 seconds</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Friends Leaderboard -->
+                    <div class="card">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-text-primary">Friends Ranking</h3>
+                            <button class="text-primary text-sm font-medium hover:text-primary-700">
+                                Add Friends
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-secondary-50 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-accent font-bold">1</span>
+                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=32&h=32&fit=crop&crop=face" alt="Friend avatar" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    <span class="font-medium text-text-primary">Jessica</span>
+                                </div>
+                                <span class="font-mono text-accent font-bold">1,923</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-primary-50 rounded-lg border-l-4 border-primary">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-primary font-bold">2</span>
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face" alt="Your avatar" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    <span class="font-medium text-primary">You</span>
+                                </div>
+                                <span class="font-mono text-primary font-bold">1,847</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-secondary-50 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-secondary-600 font-bold">3</span>
+                                    <img src="https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?w=32&h=32&fit=crop&crop=face" alt="Friend avatar" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    <span class="font-medium text-text-primary">Marcus</span>
+                                </div>
+                                <span class="font-mono text-secondary-600 font-bold">1,654</span>
+                            </div>
+                        </div>
+
+                        <button class="w-full mt-4 btn-secondary text-sm">
+                            Challenge Friends
+                        </button>
+                    </div>
+
+                    <!-- Weekly Challenge -->
+                    <div class="card bg-gradient-to-br from-accent-50 to-primary-50">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-text-primary mb-2">Weekly Challenge</h3>
+                            <p class="text-text-secondary text-sm mb-4">
+                                Guess 50 numbers in Range Master mode to earn the "Century Club" badge!
+                            </p>
+                            <div class="bg-surface rounded-lg p-3 mb-4">
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-text-secondary">Progress</span>
+                                    <span class="font-mono text-accent">23/50</span>
+                                </div>
+                                <div class="w-full bg-secondary-200 rounded-full h-2">
+                                    <div class="bg-accent h-2 rounded-full" style="width: 46%"></div>
+                                </div>
+                            </div>
+                            <a href="game_interface.html" class="btn-primary w-full text-sm">
+                                Continue Challenge
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-700 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Logo & Description -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="w-8 h-8 text-accent mr-2" viewBox="0 0 40 40" fill="none">
+                            <rect width="40" height="40" rx="8" fill="currentColor"/>
+                            <text x="20" y="28" text-anchor="middle" class="fill-white font-bold text-lg">?</text>
+                        </svg>
+                        <span class="text-xl font-bold">Number Guesser</span>
+                    </div>
+                    <p class="text-secondary-300 mb-4 max-w-md">
+                        Challenge your mind, celebrate your progress. Logic meets fun in every game.
+                    </p>
+                    <div class="text-sm text-secondary-400">
+                        © 2025 Number Guesser. All Rights Reserved.
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-secondary-300">
+                        <li><a href="game_interface.html" class="hover:text-white transition-colors">Play Game</a></li>
+                        <li><a href="leaderboards.html" class="hover:text-white transition-colors">Leaderboards</a></li>
+                        <li><a href="statistics_center.html" class="hover:text-white transition-colors">Statistics</a></li>
+                        <li><a href="player_dashboard.html" class="hover:text-white transition-colors">Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-secondary-300">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Time period filter
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Simulate data update
+                    console.log('Filtering by period:', this.dataset.period);
+                });
+            });
+
+            // View toggle
+            const viewButtons = document.querySelectorAll('.view-btn');
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    viewButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Simulate view change
+                    console.log('Switching to view:', this.dataset.view);
+                });
+            });
+
+            // Game mode filter
+            const gameModeFilter = document.getElementById('gameModeFilter');
+            gameModeFilter.addEventListener('change', function() {
+                console.log('Filtering by game mode:', this.value);
+            });
+
+            // Challenge buttons
+            const challengeButtons = document.querySelectorAll('button:contains("Challenge")');
+            challengeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Simulate challenge invitation
+                    alert('Challenge invitation sent!');
+                });
+            });
+
+            // Simulate live updates
+            setInterval(() => {
+                // Add subtle animation to indicate live updates
+                const liveIndicator = document.querySelector('.animate-pulse');
+                if (liveIndicator) {
+                    liveIndicator.style.opacity = '0.5';
+                    setTimeout(() => {
+                        liveIndicator.style.opacity = '1';
+                    }, 200);
+                }
+            }, 5000);
+        });
+
+        // CSS for filter buttons
+        const style = document.createElement('style');
+        style.textContent = `
+            .filter-btn, .view-btn {
+                padding: 0.5rem 1rem;
+                border-radius: 0.375rem;
+                font-weight: 500;
+                transition: all 0.2s;
+                background: transparent;
+                color: var(--color-text-secondary);
+                border: none;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+            }
+            
+            .filter-btn.active, .view-btn.active {
+                background: var(--color-surface);
+                color: var(--color-primary);
+                box-shadow: var(--shadow-subtle);
+            }
+            
+            .filter-btn:hover, .view-btn:hover {
+                background: var(--color-secondary-100);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
